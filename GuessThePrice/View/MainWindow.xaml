@@ -1,0 +1,35 @@
+﻿<Window x:Class="GuessThePrice.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:GuessThePrice"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Label Content="{Binding Winnertext}"   Grid.ColumnSpan="2" />
+            <Label Content="{Binding MinPrice}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.Row="1" Grid.Column="0" FontSize="20"/>
+        <Label Content="{Binding MaxPrice}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.Row="1" Grid.Column="1" FontSize="20"/>
+        <Label Content="{Binding ActualPrice}" VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Row="2" FontSize="20" Grid.ColumnSpan="2"/>
+        <Button Content="Next Round" VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Row="3" Grid.ColumnSpan="2" FontSize="20" Command="{Binding NextRoundCommand}"/>
+        <StackPanel Grid.Row="4" Grid.Column="0" HorizontalAlignment="Center">
+            <Label Content="Opponent's Guess" FontSize="20" />
+            <Label Content="{Binding OppPriceGuess}" FontSize="20"/>
+        </StackPanel>
+        <StackPanel Grid.Row="5" Grid.Column="1" VerticalAlignment="Center">
+            <TextBox Text="{Binding PlayerPriceGuess}" FontSize="20"/>
+            <Button Content="Make Guess" FontSize="20"/>
+        </StackPanel>
+    </Grid>
+</Window>
